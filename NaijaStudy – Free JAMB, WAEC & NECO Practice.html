@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NaijaStudy – Free JAMB, WAEC &amp; NECO Practice</title>
+<style>
+:root{--g:#008751;--g2:#e6f4ee;--g3:#006b40;--gold:#FFC107;--gold2:#fff6d6;--ink:#14201a;--mute:#566860;--line:#d9e4de;--bg:#f5f9f7;--bad:#c62828;--bad2:#fdecea;--card:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,Poppins,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--g3)}
+h1,h2,h3{line-height:1.2;margin:0 0 10px}h1{font-size:30px}h2{font-size:23px}h3{font-size:18px}
+p{margin:0 0 12px}.mute{color:var(--mute);font-size:15px}.c{text-align:center}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+/* header */
+.hdr{background:#fff;border-bottom:3px solid var(--g);position:sticky;top:0;z-index:20}
+.bar{max-width:1000px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.logo{font-weight:800;font-size:21px;color:var(--g);text-decoration:none}
+.burger{display:none;min-height:44px;min-width:48px;font-size:22px;background:#fff;border:1px solid var(--line);border-radius:10px}
+nav{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+nav a{padding:10px 11px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+nav a.on{background:var(--g2);color:var(--g3)}
+nav a.cta{background:var(--gold);color:#1d1d1d}
+@media(max-width:820px){.burger{display:block}nav{display:none;width:100%;flex-direction:column;align-items:stretch}nav.open{display:flex}nav a{padding:14px 12px;font-size:17px;border-bottom:1px solid var(--line)}}
+/* buttons */
+.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:12px 20px;border-radius:12px;border:2px solid var(--g);background:#fff;color:var(--g3);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.green{background:var(--g);color:#fff}.btn.gold{background:var(--gold);border-color:var(--gold);color:#1d1d1d}.btn.white{background:#fff;color:var(--g3);border-color:#fff}
+.btn.big{font-size:18px;min-height:56px}.btn.red{color:var(--bad);border-color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btns{display:flex;gap:12px;flex-wrap:wrap}.btns .btn{flex:1 1 220px}
+/* hero */
+.hero{background:linear-gradient(160deg,var(--g),var(--g3));color:#fff}
+.hero .in{max-width:1000px;margin:0 auto;padding:34px 16px 28px}
+.hero h1{font-size:34px}.hero p{font-size:18px;opacity:.95}
+.trust{margin-top:18px;background:rgba(255,255,255,.14);border-radius:12px;padding:10px 14px;font-weight:600;font-size:15px}
+@media(max-width:520px){h1{font-size:26px}.hero h1{font-size:28px}}
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.grid>.card{margin:0}
+.xcard{text-decoration:none;color:inherit;display:block;border:2px solid var(--line);transition:.15s}
+.xcard:hover{border-color:var(--g)}.xcard .ic{font-size:34px}
+.sec{padding:22px 0 6px}.sec>h2{margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{min-height:46px;padding:9px 16px;border-radius:999px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
+.chip.on{border-color:var(--g);background:var(--g2);color:var(--g3)}.chip.lock{border-color:var(--g);background:var(--g2);color:var(--g3);cursor:default}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;border-radius:7px;padding:2px 9px;background:var(--g2);color:var(--g3);margin-right:6px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tab{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:700;cursor:pointer}
+.tab.on{background:var(--g);border-color:var(--g);color:#fff}
+select,input[type=text]{font:inherit;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}.row>*{flex:0 1 auto}.sp{flex:1!important}
+.fl{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+label{font-weight:600;font-size:15px;display:block;margin:0 0 4px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:600}.chk input{width:22px;height:22px}
+/* questions */
+.qtext{font-size:19px;margin:8px 0 12px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;margin:9px 0;padding:12px;min-height:54px;border:2px solid var(--line);background:#fff;border-radius:12px;font:inherit;color:var(--ink);cursor:pointer}
+.opt .l{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:700}
+.opt.sel{border-color:var(--g);background:var(--g2)}.opt.sel .l{background:var(--g);border-color:var(--g);color:#fff}
+.opt.right{border-color:var(--g);background:var(--g2)}.opt.right .l{background:var(--g);color:#fff;border-color:var(--g)}
+.opt.wrong{border-color:var(--bad);background:var(--bad2)}
+.opt:disabled{cursor:default}
+.expl{background:var(--gold2);border-left:5px solid var(--gold);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:16px}
+.ans{background:var(--g2);border-radius:10px;padding:12px 14px;white-space:pre-wrap;margin-top:10px;font-size:16px}
+/* exam */
+.top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.clock{font-variant-numeric:tabular-nums;font-weight:800;font-size:24px;padding:6px 14px;border-radius:12px;background:var(--g);color:#fff}
+.clock.low{background:var(--bad)}
+.xgrid{display:grid;gap:14px;grid-template-columns:1fr;align-items:start}
+@media(min-width:860px){.xgrid{grid-template-columns:1fr 310px}}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}
+.pal button{min-height:40px;border-radius:8px;border:2px solid #f2b8b5;background:var(--bad2);font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}
+.pal button.done{background:#c8ecd9;border-color:var(--g)}.pal button.cur{outline:3px solid var(--gold)}.pal button.fg{box-shadow:inset 0 -5px 0 var(--gold)}
+.big{font-size:56px;font-weight:800;line-height:1;color:var(--g)}
+.bar2{height:12px;border-radius:7px;background:var(--line);overflow:hidden;margin:4px 0 12px}.bar2 i{display:block;height:100%;background:var(--g)}.bar2.low i{background:var(--bad)}
+.stat{text-align:center}.stat b{font-size:28px;color:var(--g);display:block}
+.ok{color:var(--g3);font-weight:700}.no{color:var(--bad);font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;z-index:50}
+.modal .card{max-width:440px;margin:0;width:100%}
+.calc{position:fixed;right:10px;bottom:76px;width:260px;background:#fff;border:2px solid var(--g);border-radius:16px;padding:10px;z-index:40;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.calc .scr{background:var(--g2);border-radius:10px;padding:10px;text-align:right;font-size:22px;font-weight:700;min-height:48px;overflow:hidden;word-break:break-all}
+.calc .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.calc .keys button{min-height:46px;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.calc .keys button.op{background:var(--gold2)}.calc .keys button.eq{background:var(--g);color:#fff}
+.wa{position:fixed;right:12px;bottom:12px;z-index:30;background:#25D366;color:#073b1b;font-weight:800;text-decoration:none;border-radius:999px;padding:13px 18px;box-shadow:0 4px 14px rgba(0,0,0,.3);font-size:15px}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;z-index:60;max-width:90%;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+footer{background:var(--ink);color:#d6e2db;margin-top:30px;padding:24px 16px 90px}
+footer .in{max-width:1000px;margin:0 auto}footer a{color:#fff;margin-right:16px;display:inline-block;padding:6px 0}
+.art p{font-size:18px}.art h3{margin-top:18px}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+textarea{width:100%;min-height:120px;border:2px solid var(--line);border-radius:12px;padding:10px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="bar">
+  <a class="logo" href="#home">🎓 NaijaStudy</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+  <nav id="nav">
+    <a href="#home" data-p="home">Home</a><a href="#jamb" data-p="jamb">JAMB</a><a href="#waec" data-p="waec">WAEC</a><a href="#neco" data-p="neco">NECO</a><a href="#cbt" data-p="cbt">CBT Practice</a><a href="#guide" data-p="guide">Study Guide</a>
+    <a href="#dashboard" data-p="dashboard" id="navLogin">Login</a><a class="cta" href="#signup" data-p="signup" id="navSign">Sign Up Free</a>
+  </nav>
+</div></header>
+<main id="main"></main>
+<footer><div class="in">
+  <p><b>🎓 NaijaStudy</b><br><span style="opacity:.85">Free exam practice for every Nigerian student.</span></p>
+  <a href="#about">About Us</a><a href="#contact">Contact Us</a><a href="#privacy">Privacy Policy</a><a id="fwa" href="#" target="_blank" rel="noopener">WhatsApp Help</a>
+  <p style="margin-top:10px;opacity:.8;font-size:14px">© <span id="yr"></span> NaijaStudy. No adverts. No payment. Ever.</p>
+</div></footer>
+<a class="wa" id="wafab" href="#" target="_blank" rel="noopener">💬 Ask on WhatsApp</a>
+<div id="layer"></div>
+
+<script>
+/* ===== SETTINGS ===== */
+const WHATSAPP_CHANNEL="https://whatsapp.com/channel/0029VbDrXQu5fM5Rn8H36d2l"; // every WhatsApp button opens this channel
+const wa=()=>WHATSAPP_CHANNEL;
+
+/* ===== QUESTION BANK =====
+ All questions are ORIGINAL, written in JAMB/WAEC/NECO style (not copied from official papers).
+ Format: [subject, topic, question, [4 options], correctIndex, explanation]  */
+const RAW=[
+["English","Vocabulary","Choose the word closest in meaning to EPHEMERAL.",["Lasting","Short-lived","Ancient","Harmful"],1,"Ephemeral means lasting for a very short time."],
+["English","Vocabulary","Choose the word opposite in meaning to BENEVOLENT.",["Kind","Malevolent","Generous","Gentle"],1,"Benevolent means well-meaning. Malevolent means wishing harm."],
+["English","Concord","Neither of the boys ___ present at the meeting.",["were","was","are","have been"],1,"'Neither' is singular, so it takes a singular verb: was."],
+["English","Grammar","She is the ___ of the two sisters.",["tall","taller","tallest","most tall"],1,"When you compare two people, use the comparative: taller."],
+["English","Lexis & structure","'The wind whispered through the trees.' The figure of speech used is",["Simile","Metaphor","Personification","Irony"],2,"Giving a human action (whispering) to the wind is personification."],
+["English","Spelling","Choose the correctly spelt word.",["accomodate","acommodate","accommodate","acomodate"],2,"Accommodate has double c and double m."],
+["English","Grammar","He has been living in Lagos ___ 2015.",["for","since","from","at"],1,"'Since' goes with a point in time. 'For' goes with a length of time."],
+["English","Idioms","To 'bite the bullet' means to",["Eat quickly","Endure a painful situation bravely","Argue loudly","Give up early"],1,"The idiom means to face something unpleasant with courage."],
+["English","Grammar","If I ___ you, I would apologise.",["am","was","were","be"],2,"For an unreal situation, we use 'were' after 'if'."],
+["English","Vocabulary","A person who compiles dictionaries is called a",["Lexicographer","Cartographer","Biographer","Calligrapher"],0,"A lexicographer writes or compiles dictionaries."],
+["Mathematics","Algebra","Solve for x: 2x + 5 = 17",["5","6","7","11"],1,"2x = 12, so x = 6."],
+["Mathematics","Indices","Simplify (3²)(3³).",["243","729","81","27"],0,"Add the powers: 3⁵ = 243."],
+["Mathematics","Number & numeration","Find the LCM of 12 and 18.",["6","24","36","72"],2,"12 = 2²×3 and 18 = 2×3². LCM = 2²×3² = 36."],
+["Mathematics","Mensuration","Find the area of a circle of radius 7 cm. (Take π = 22/7)",["44 cm²","154 cm²","308 cm²","49 cm²"],1,"Area = πr² = (22/7)×49 = 154 cm²."],
+["Mathematics","Coordinate geometry","Find the gradient of the line y = 3x − 4.",["−4","4","3","1/3"],2,"In y = mx + c, the gradient m is 3."],
+["Mathematics","Logarithms","Evaluate log₁₀ 1000.",["2","3","10","100"],1,"10³ = 1000, so the answer is 3."],
+["Mathematics","Geometry","The sum of the interior angles of a hexagon is",["540°","720°","900°","360°"],1,"(n − 2) × 180° = 4 × 180° = 720°."],
+["Mathematics","Ratio","If a : b = 2 : 3 and b : c = 4 : 5, find a : c.",["8 : 15","2 : 5","6 : 5","10 : 12"],0,"Make b equal: a:b = 8:12 and b:c = 12:15. So a:c = 8:15."],
+["Mathematics","Algebra","The roots of x² − 5x + 6 = 0 are",["1 and 6","2 and 3","−2 and −3","−1 and 6"],1,"(x − 2)(x − 3) = 0, so x = 2 or x = 3."],
+["Mathematics","Probability","A fair die is thrown once. What is the probability of getting a prime number?",["1/6","1/3","1/2","2/3"],2,"Primes on a die: 2, 3, 5. That is 3 out of 6 = 1/2."],
+["Mathematics","Calculus","Differentiate y = x³ with respect to x.",["x²","3x²","3x","x⁴/4"],1,"d/dx of xⁿ is n·xⁿ⁻¹, so the answer is 3x²."],
+["Physics","Units","The SI unit of force is the",["Joule","Watt","Newton","Pascal"],2,"Force is measured in newtons (N)."],
+["Physics","Motion","A car starts from rest and accelerates at 2 m/s² for 5 s. Its final speed is",["2.5 m/s","7 m/s","10 m/s","25 m/s"],2,"v = u + at = 0 + 2×5 = 10 m/s."],
+["Physics","Vectors","Which of these is a vector quantity?",["Mass","Time","Speed","Velocity"],3,"Velocity has both size and direction."],
+["Physics","Electricity","A current of 2 A flows through a 5 Ω resistor. The potential difference is",["2.5 V","7 V","10 V","0.4 V"],2,"V = IR = 2 × 5 = 10 V."],
+["Physics","Energy","The kinetic energy of a 2 kg body moving at 3 m/s is",["6 J","9 J","18 J","3 J"],1,"KE = ½mv² = ½ × 2 × 9 = 9 J."],
+["Physics","Light","Light travels fastest in",["Water","Glass","A vacuum","Air at sea level"],2,"Light reaches its top speed in a vacuum."],
+["Physics","Sound","Sound waves cannot travel through",["Solids","Liquids","Gases","A vacuum"],3,"Sound needs matter to travel through. A vacuum has none."],
+["Physics","Waves","A wave has a period of 0.5 s. Its frequency is",["0.5 Hz","2 Hz","5 Hz","0.2 Hz"],1,"f = 1/T = 1/0.5 = 2 Hz."],
+["Physics","Pressure","A force of 100 N acts on an area of 0.5 m². The pressure is",["50 Pa","200 Pa","100 Pa","20 Pa"],1,"P = F/A = 100 ÷ 0.5 = 200 Pa."],
+["Physics","Heat","Heat is carried through liquids and gases mainly by",["Conduction","Radiation","Convection","Evaporation"],2,"Moving currents of warm and cool fluid carry heat. This is convection."],
+["Chemistry","Atomic structure","The atomic number of carbon is",["4","6","12","14"],1,"Carbon has 6 protons, so its atomic number is 6."],
+["Chemistry","Bonding","The bond in sodium chloride is",["Covalent","Ionic","Metallic","Hydrogen"],1,"Sodium gives an electron to chlorine. This forms an ionic bond."],
+["Chemistry","Acids & bases","The pH of a neutral solution at 25 °C is",["0","7","10","14"],1,"Neutral solutions have pH 7."],
+["Chemistry","Reactions","The gas released when zinc reacts with dilute hydrochloric acid is",["Oxygen","Chlorine","Hydrogen","Carbon dioxide"],2,"Zn + 2HCl → ZnCl₂ + H₂."],
+["Chemistry","Mole concept","The molar mass of CO₂ is (C = 12, O = 16)",["28 g/mol","32 g/mol","44 g/mol","56 g/mol"],2,"12 + (2 × 16) = 44 g/mol."],
+["Chemistry","Periodic table","Which of these is a noble gas?",["Nitrogen","Argon","Oxygen","Chlorine"],1,"Argon is in Group 18, the noble gases."],
+["Chemistry","Organic chemistry","The alkane with three carbon atoms is",["Methane","Ethane","Propane","Butane"],2,"Propane is C₃H₈."],
+["Chemistry","Redox","The oxidation number of Mn in KMnO₄ is",["+2","+4","+6","+7"],3,"K is +1 and O₄ is −8, so Mn must be +7."],
+["Chemistry","Matter","Which of these is a physical change?",["Rusting of iron","Burning of wood","Melting of ice","Souring of milk"],2,"Melting only changes the state. No new substance forms."],
+["Chemistry","Kinetics","A catalyst speeds up a reaction by",["Raising the temperature","Lowering the activation energy","Increasing the yield","Being used up"],1,"A catalyst gives the reaction an easier path with lower activation energy."],
+["Biology","Cell biology","The organelle known as the powerhouse of the cell is the",["Nucleus","Ribosome","Mitochondrion","Golgi body"],2,"Mitochondria release energy through respiration."],
+["Biology","Plant nutrition","Photosynthesis takes place mainly in the",["Mitochondria","Chloroplasts","Vacuoles","Cell wall"],1,"Chloroplasts contain chlorophyll."],
+["Biology","Blood","Which blood group is known as the universal donor?",["A","B","AB","O"],3,"Group O has no A or B antigens."],
+["Biology","Ecology & disease","Malaria is transmitted by the",["Female Anopheles mosquito","Male Anopheles mosquito","Tsetse fly","House fly"],0,"Only the female Anopheles bites and passes on the malaria parasite."],
+["Biology","Digestion","The enzyme in saliva that begins starch digestion is",["Pepsin","Lipase","Salivary amylase","Trypsin"],2,"Salivary amylase breaks starch into maltose."],
+["Biology","Genetics","The basic unit of heredity is the",["Chromosome","Gene","Cell","Tissue"],1,"A gene is a section of DNA that codes for a trait."],
+["Biology","Plant transport","Water is carried up a plant mainly through the",["Phloem","Xylem","Cambium","Cortex"],1,"Xylem carries water and minerals upward."],
+["Biology","Classification","Mushrooms belong to the kingdom",["Plantae","Animalia","Fungi","Protista"],2,"Mushrooms are fungi."],
+["Biology","Plant physiology","Loss of water vapour from leaves is called",["Respiration","Transpiration","Translocation","Excretion"],1,"Transpiration happens mainly through the stomata."],
+["Biology","Endocrine system","Insulin is produced by the",["Liver","Pancreas","Kidney","Pituitary gland"],1,"The pancreas makes insulin."],
+["Economics","Basic concepts","Scarcity in economics means",["Resources are limited compared to wants","Goods are always expensive","There is no money","Only rare goods exist"],0,"Scarcity means limited resources against unlimited wants."],
+["Economics","Demand","According to the law of demand, when price rises (other things equal), quantity demanded",["Rises","Falls","Stays the same","Doubles"],1,"Price and quantity demanded move in opposite directions."],
+["Economics","Basic concepts","Opportunity cost is",["The money price of a good","The next best alternative given up","The cost of production","Total cost"],1,"It is the value of the best alternative you give up."],
+["Economics","National income","GDP is the total value of",["Imports only","Final goods and services produced in a country in a period","Exports only","Government spending"],1,"GDP measures what is produced inside a country's borders."],
+["Economics","Money & inflation","Inflation is",["A fall in prices","A continuous rise in the general price level","A rise in unemployment","A rise in exports"],1,"Inflation is a continuous increase in the general price level."],
+["Economics","Production","Which of these is a factor of production?",["Money","Land","Tax","Profit"],1,"Land, labour, capital and entrepreneur are the factors of production."],
+["Economics","Elasticity","If price elasticity of demand is greater than 1, demand is",["Inelastic","Unitary","Elastic","Perfectly inelastic"],2,"Above 1 means quantity changes by more than the price change: elastic."],
+["Economics","Money & banking","In Nigeria, monetary policy is mainly managed by the",["Federal Inland Revenue Service","Central Bank of Nigeria","Nigerian Exchange","Ministry of Works"],1,"The CBN sets and carries out monetary policy."],
+["Government","Principles","The idea of separation of powers was made popular by",["Karl Marx","Montesquieu","John Locke","Plato"],1,"Montesquieu argued for separate legislature, executive and judiciary."],
+["Government","Nigerian history","Nigeria gained independence from Britain in",["1957","1960","1963","1966"],1,"Independence was on 1 October 1960."],
+["Government","Federalism","Federalism is a system in which",["All power is in one central government","Power is shared between central and regional governments","Power lies with the military","The monarch rules"],1,"Federalism divides power between levels of government."],
+["Government","Arms of government","The main function of the legislature is to",["Interpret laws","Enforce laws","Make laws","Collect taxes"],2,"The legislature makes laws."],
+["Government","Principles","The rule of law means that",["The ruler is above the law","Everyone is equal before the law","Only courts make laws","Laws apply only to some citizens"],1,"No one is above the law."],
+["Government","Arms of government","Which of the following is an arm of government?",["Judiciary","Police","Civil service","Press"],0,"The three arms are the legislature, executive and judiciary."],
+["Government","Citizenship","Suffrage means the",["Right to vote","Right to life","Right to own property","Right to education"],0,"Suffrage is the right to vote."],
+["Government","Nigerian history","Nigeria became a republic in",["1960","1963","1979","1966"],1,"Nigeria became a republic on 1 October 1963."],
+["Literature in English","Poetry","A poem of fourteen lines is called a",["Sonnet","Ode","Limerick","Ballad"],0,"A sonnet has fourteen lines."],
+["Literature in English","Prose","The main character in a story is called the",["Antagonist","Protagonist","Narrator","Chorus"],1,"The protagonist is the central character."],
+["Literature in English","Devices","Repeating the same consonant sound at the start of nearby words is",["Alliteration","Assonance","Rhyme","Irony"],0,"Example: 'Peter picked a pepper'."],
+["Literature in English","Devices","'Her smile was sunshine.' This is a",["Simile","Metaphor","Hyperbole","Pun"],1,"It says one thing IS another without using 'like' or 'as'."],
+["Literature in English","Drama","The major divisions of a play are called",["Chapters","Stanzas","Acts","Verses"],2,"Plays are divided into acts, and acts into scenes."],
+["Literature in English","Drama","A speech where a character speaks his thoughts alone on stage is a",["Dialogue","Soliloquy","Prologue","Epilogue"],1,"A soliloquy lets the audience hear a character's private thoughts."],
+["Literature in English","Prose","The time and place in which a story happens is the",["Plot","Theme","Setting","Tone"],2,"Setting means when and where the story takes place."],
+["Literature in English","Poetry","A poem that mourns the dead is an",["Elegy","Epic","Satire","Lyric"],0,"An elegy is a poem of mourning."],
+["Literature in English","Prose","The central message or main idea of a work is its",["Theme","Setting","Plot","Diction"],0,"Theme is the central idea the writer wants to pass on."],
+["CRS","Old Testament","According to the creation story in Genesis, God rested on which day?",["Third","Fifth","Sixth","Seventh"],3,"God created for six days and rested on the seventh."],
+["CRS","Old Testament","Who led the Israelites out of Egypt?",["Joshua","Moses","Aaron","David"],1,"Moses led the Israelites out of Egypt."],
+["CRS","Old Testament","Who was the first son of Adam and Eve to commit murder?",["Abel","Seth","Cain","Noah"],2,"Cain killed his brother Abel."],
+["CRS","New Testament","Who was the mother of Jesus?",["Martha","Mary","Elizabeth","Ruth"],1,"Mary was the mother of Jesus."],
+["CRS","New Testament","How many disciples did Jesus choose?",["Seven","Ten","Twelve","Seventy"],2,"Jesus chose twelve disciples."],
+["CRS","Old Testament","Which prophet was swallowed by a great fish?",["Jonah","Elijah","Amos","Isaiah"],0,"Jonah was swallowed by a great fish after running from God's call."],
+["CRS","New Testament","Which disciple betrayed Jesus?",["Peter","Thomas","Judas Iscariot","Andrew"],2,"Judas Iscariot betrayed Jesus."],
+["CRS","New Testament","The first book of the New Testament is",["Mark","Matthew","Luke","John"],1,"Matthew is the first book of the New Testament."],
+["CRS","Old Testament","Which prophet challenged the prophets of Baal on Mount Carmel?",["Elijah","Elisha","Samuel","Jeremiah"],0,"Elijah challenged the prophets of Baal on Mount Carmel."],
+["Commerce","Trade","Buying and selling of goods within one country is called",["Home trade","Foreign trade","Entrepot trade","Barter"],0,"Trade inside a country is home (domestic) trade."],
+["Commerce","Distribution","A trader who buys in bulk from manufacturers and sells to retailers is a",["Consumer","Wholesaler","Agent","Hawker"],1,"Wholesalers sit between manufacturers and retailers."],
+["Commerce","Documents","A document sent by a seller to a buyer showing goods supplied and their prices is an",["Invoice","Receipt","Cheque","Waybill"],0,"The invoice is the seller's bill for the goods."],
+["Commerce","Insurance","The person who takes out an insurance policy is called the",["Insurer","Insured","Broker","Underwriter"],1,"The insured is the person protected by the policy."],
+["Commerce","Distribution","The usual chain of distribution is",["Manufacturer → Wholesaler → Retailer → Consumer","Consumer → Retailer → Wholesaler → Manufacturer","Retailer → Manufacturer → Consumer → Wholesaler","Wholesaler → Consumer → Retailer → Manufacturer"],0,"Goods flow from the manufacturer to the final consumer."],
+["Commerce","Banking","A cheque is a",["Written order to a bank to pay money","Loan agreement","Type of insurance","Share certificate"],0,"A cheque tells the bank to pay a stated sum to a named person."],
+["Commerce","Aids to trade","The main aim of advertising is to",["Inform and persuade buyers","Reduce taxes","Increase wages","Store goods"],0,"Advertising tells people about products and persuades them to buy."],
+["Commerce","Aids to trade","Warehousing creates",["Place utility","Time utility","Form utility","Possession utility"],1,"Storing goods until they are needed creates time utility."],
+["Accounting","Basics","The accounting equation is",["Assets = Liabilities + Capital","Assets = Capital − Liabilities","Capital = Assets + Liabilities","Liabilities = Assets + Capital"],0,"What a business owns (assets) is funded by what it owes plus the owner's capital."],
+["Accounting","Basics","In double entry bookkeeping, every transaction affects",["One account only","A debit and a credit of equal value","Only the cash book","Only the bank"],1,"Each transaction has a debit side and a credit side of equal amount."],
+["Accounting","Assets","Which of these is a current asset?",["Land","Buildings","Stock (inventory)","Motor vehicles"],2,"Stock is used or sold within a year, so it is a current asset."],
+["Accounting","Final accounts","Gross profit is",["Sales − Cost of goods sold","Sales − Expenses","Assets − Liabilities","Capital + Drawings"],0,"Gross profit = Sales minus the cost of the goods sold."],
+["Accounting","Ledger","The main purpose of a trial balance is to",["Show the profit","Check that total debits equal total credits","Show cash in hand","Record sales"],1,"It checks the arithmetic accuracy of the ledger."],
+["Accounting","Assets","Depreciation is the",["Rise in value of an asset","Fall in value of a fixed asset over time","Sale of an asset","Cost of buying stock"],1,"Fixed assets lose value through use and age."],
+["Accounting","Final accounts","Net profit is",["Gross profit minus expenses","Sales plus purchases","Assets plus capital","Gross profit plus drawings"],0,"Take expenses away from gross profit."],
+["Accounting","Basics","Drawings are",["Money or goods the owner takes for personal use","Money paid to workers","Profit paid to customers","Loans from banks"],0,"Drawings reduce the owner's capital."],
+["Geography","Physical geography","The largest continent in the world is",["Africa","Asia","Europe","South America"],1,"Asia is the largest continent."],
+["Geography","Nigeria","The two big rivers that meet at Lokoja are the",["Niger and Benue","Niger and Kaduna","Benue and Cross River","Ogun and Osun"],0,"The Niger and Benue rivers join at Lokoja."],
+["Geography","Map work","The imaginary line at latitude 0° is the",["Prime Meridian","Equator","Tropic of Cancer","Arctic Circle"],1,"The Equator is 0° latitude."],
+["Geography","Weather","An instrument for measuring rainfall is the",["Barometer","Rain gauge","Anemometer","Thermometer"],1,"A rain gauge measures rainfall."],
+["Geography","Nigeria","The highest mountain in Nigeria is",["Chappal Waddi","Zuma Rock","Olumo Rock","Mambilla Plateau"],0,"Chappal Waddi in Taraba State is the highest point."],
+["Geography","Physical geography","The breaking down of rocks where they lie is called",["Erosion","Weathering","Deposition","Transportation"],1,"Weathering breaks rock in place. Erosion moves it away."],
+["Geography","Map work","The Tropic of Cancer is at latitude",["0°","23.5° N","23.5° S","66.5° N"],1,"The Tropic of Cancer is 23.5° north of the Equator."],
+["Geography","Weather","Rain that forms when moist air is forced to rise over mountains is",["Convectional rainfall","Relief rainfall","Frontal rainfall","Acid rain"],1,"Air rising over hills cools and gives relief (orographic) rainfall."]
+];
+const BASE=RAW.map(([s,t,q,o,a,e])=>({s,t,q,o,a,e}));
+
+/* WAEC / NECO style theory questions with sample answers (original) */
+const THEORY=[
+["WAEC","Mathematics","Solve the simultaneous equations: x + y = 7 and x − y = 1.","Step 1: Add the two equations.\n(x + y) + (x − y) = 7 + 1\n2x = 8\nx = 4\n\nStep 2: Put x = 4 into x + y = 7.\n4 + y = 7\ny = 3\n\nCheck: 4 − 3 = 1 ✓\n\nAnswer: x = 4, y = 3."],
+["NECO","Biology","(a) Define photosynthesis.\n(b) State two factors that affect the rate of photosynthesis.","(a) Photosynthesis is the process by which green plants make their own food (glucose) from carbon dioxide and water, using light energy trapped by chlorophyll. Oxygen is given out as a by-product.\n\n(b) Two factors:\n(i) Light intensity: more light increases the rate until another factor becomes limiting.\n(ii) Carbon dioxide concentration: more carbon dioxide increases the rate. (Temperature and water supply also matter.)"],
+["WAEC","English","Write a letter to your Principal asking for permission to be absent from school to attend a family wedding.","12, Unity Road,\nIbadan.\n\n[Date]\n\nThe Principal,\nHope Secondary School,\nIbadan.\n\nDear Sir/Madam,\n\nREQUEST FOR PERMISSION TO ATTEND A FAMILY WEDDING\n\nI am writing to humbly ask for your permission to be absent from school on Friday, to attend my elder sister's wedding in Abeokuta.\n\nI will meet my teachers to collect the notes and assignments I will miss, and I promise to catch up quickly.\n\nI will be very grateful if my request is granted.\n\nYours faithfully,\nAmaka Obi\n(SS3 B)\n\nTip: Put your address on the top right. Use formal words. If you begin with 'Dear Sir/Madam', end with 'Yours faithfully'."],
+["NECO","Physics","State Newton's second law of motion. Calculate the force needed to give a 5 kg mass an acceleration of 3 m/s².","Newton's second law: The rate of change of momentum of a body is directly proportional to the net force applied, and it takes place in the direction of the force. For a constant mass, F = ma.\n\nGiven: m = 5 kg, a = 3 m/s²\nF = ma = 5 × 3 = 15 N\n\nAnswer: 15 newtons."],
+["WAEC","Chemistry","(a) What is an acid?\n(b) State two properties of acids.","(a) An acid is a substance that produces hydrogen ions (H⁺) when dissolved in water. (It is also described as a proton donor.)\n\n(b) Two properties:\n(i) It turns blue litmus paper red.\n(ii) It reacts with reactive metals such as zinc to give hydrogen gas.\n(Other properties: sour taste, and it reacts with carbonates to give carbon dioxide.)"],
+["NECO","Government","State four functions of the legislature.","1. It makes laws for the country.\n2. It represents the people and brings their needs to government.\n3. It checks the executive, for example by questioning ministers and through committees.\n4. It approves the national budget and money bills.\n5. It confirms certain appointments of public officers.\n6. It can amend the constitution.\n\n(Write any four, one short sentence each.)"],
+["WAEC","Economics","(a) Define demand.\n(b) State three determinants of demand.","(a) Demand is the quantity of a good or service that consumers are willing and able to buy at a given price, in a given period of time.\n\n(b) Three determinants:\n1. Price of the good.\n2. Income of consumers.\n3. Tastes and fashion.\n(Others: prices of related goods, population size, expectations about future prices.)"],
+["NECO","Geography","Describe three effects of flooding on a community.","1. Loss of lives and homes: people can drown or lose their houses and be forced to move.\n2. Damage to farmland and crops: food supply falls and prices may rise.\n3. Spread of diseases: standing water can cause cholera, typhoid and malaria.\n(Also: destruction of roads and bridges, and loss of property.)"],
+["WAEC","Commerce","State four services a bank offers to its customers.","1. It keeps money safely in savings and current accounts.\n2. It gives loans and overdrafts.\n3. It transfers money from one place or person to another.\n4. It gives financial advice and keeps valuables safe."],
+["NECO","Literature in English","Explain these terms with one example each: (a) theme (b) setting (c) protagonist.","(a) Theme is the main idea or message of a work. Example: in a story about a poor boy who works hard and becomes a doctor, the theme may be 'hard work brings success'.\n\n(b) Setting is the time and place where the story happens. Example: a village in Northern Nigeria in the 1960s.\n\n(c) Protagonist is the main character the story follows. Example: the poor boy in the story above."]
+];
+
+/* ===== STUDY GUIDE ===== */
+const GUIDE=[
+{t:"How To Create A Simple Study Timetable That Works",e:"🗓️",p:[
+"A timetable does not need to be fancy. It only needs to be something you can follow, even on a busy day.",
+"Step 1: Write down your subjects. If you are writing JAMB, list English and your three other subjects. For WAEC or NECO, list all your subjects.",
+"Step 2: Find your free time. Look at your day. When do you wake up? When is school? When do you do chores? The small gaps are your study time.",
+"Step 3: Give hard subjects the best time. If Mathematics is hard for you, study it when your mind is fresh, maybe early morning.",
+"Step 4: Study in short blocks. Study for 40 minutes, then rest for 10 minutes. Do not sit for 5 hours straight. Your brain gets tired.",
+"Step 5: Add practice questions every day. Reading is not enough. After you read a topic, answer 10 questions on it.",
+"Step 6: Leave one free evening each week. Rest is part of studying. A rested mind remembers more.",
+"If you miss a day, do not quit. Just continue the next day. You are not a failure. You are a student who is still learning. Keep going! 💪"]},
+{t:"How To Pass JAMB In One Sitting Even If You Are Not Brilliant",e:"🎯",p:[
+"You do not need to be a genius to score well in JAMB. You need practice, patience and a plan.",
+"1. Practise every day. Even 20 questions a day is powerful. After 3 months, that is more than 1,800 questions.",
+"2. Learn from your mistakes. When you get a question wrong, read the explanation. Then ask yourself, 'Why did I miss this?' That is where real learning happens.",
+"3. Find your weak topics. Check your results. If you keep missing 'Algebra', spend extra time on it. Fixing weak topics gives you the fastest improvement.",
+"4. Practise with a timer. JAMB is a time race. In the real exam you have about 40 seconds per question. If a question is too hard, skip it and come back.",
+"5. Do not leave blank answers. There is no negative marking in JAMB, so always choose an answer if time is running out.",
+"6. Know your CBT centre routine. Sleep well the night before. Eat small food. Reach the centre early. Bring your slip and ID.",
+"No one can promise a particular score, but students who practise well improve a lot. Start today. Your future self will thank you. 🌟"]},
+{t:"5 Mistakes That Make Students Fail WAEC",e:"⚠️",p:[
+"Many students who fail WAEC are not dull. They just repeat the same mistakes. Here are five to avoid.",
+"Mistake 1: Reading only before exam week. Start early and study a little every day. Last-minute reading is stressful and weak.",
+"Mistake 2: Not practising past-style questions. WAEC repeats topics and question styles. Practise a lot so nothing surprises you.",
+"Mistake 3: Ignoring the instructions. Read each question twice. If it says 'state four', write four. Do not write two or ten.",
+"Mistake 4: Poor time management. Do not spend 30 minutes on one question. Give each question its time and move on.",
+"Mistake 5: Bad handwriting and messy work. The examiner must be able to read your answers. Show your steps in Mathematics. Even if the final answer is wrong, you can get method marks.",
+"Bonus: Do not depend on 'expo' or rumours. They waste your time and can get you into trouble. Your own hard work is your safest friend.",
+"If you have failed before, it is not the end. Many people passed on their second try. Fix these five things and try again with new hope. 🌱"]},
+{t:"How To Remember What You Read",e:"🧠",p:[
+"Reading something once is not enough. Your brain forgets quickly unless you help it. Try these simple ways.",
+"1. Test yourself. After reading a page, close the book and say what you remember. Answering questions is the best way to remember.",
+"2. Revise again after 1 day, 1 week and 1 month. Seeing something again and again tells your brain, 'This is important.'",
+"3. Teach someone. Explain the topic to a friend, a sibling, or even to yourself in the mirror. If you can teach it, you understand it.",
+"4. Make short notes. Write only key points, formulas and examples. Short notes are easy to read the night before the exam.",
+"5. Use pictures and stories. Draw a small diagram. Link a hard word to a funny story. Your brain loves pictures and stories.",
+"6. Sleep well. When you sleep, your brain saves what you studied. Staying awake all night makes you forget more.",
+"7. Remove distractions. Keep your phone away while studying, except when you are using it for practice questions.",
+"Remember: Everybody can improve their memory. It is a skill, and every skill grows with practice. 💚"]}
+];
+
+/* ===== HELPERS ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=['A','B','C','D'];
+const SUBJECTS=["English","Mathematics","Physics","Chemistry","Biology","Economics","Government","Literature in English","CRS","Commerce","Accounting","Geography"];
+const STATES=["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","FCT Abuja","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara"];
+const COURSES=["Medicine and Surgery","Law","Engineering","Nursing","Pharmacy","Accounting","Computer Science","Mass Communication","Architecture","Economics","Education","Agriculture","Biochemistry","Political Science","Business Administration"];
+function store(k,v){try{if(v===undefined){const x=localStorage.getItem(k);return x==null?null:JSON.parse(x)}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(x).padStart(2,'0')};
+const today=()=>new Date().toISOString().slice(0,10);
+const profile=()=>store('ns_profile');
+const hist=()=>Array.isArray(store('ns_hist'))?store('ns_hist'):[];
+function dailyN(){const d=store('ns_daily');return d&&d.d===today()?d.n:0}
+function bump(n){if(n>0)store('ns_daily',{d:today(),n:dailyN()+n})}
+let custom=Array.isArray(store('ns_custom'))?store('ns_custom'):[];
+const bank=()=>BASE.concat(custom);
+const subjectsAll=()=>{const have=new Set(bank().map(q=>q.s));return SUBJECTS.filter(s=>have.has(s)).concat([...have].filter(s=>!SUBJECTS.includes(s)))};
+const countOf=s=>bank().filter(q=>q.s===s).length;
+const topicsOf=s=>[...new Set(bank().filter(q=>q.s===s).map(q=>q.t||'General'))].sort();
+function prep(q){const idx=shuffle([0,1,2,3]);return{s:q.s,t:q.t,q:q.q,o:idx.map(k=>q.o[k]),a:idx.indexOf(q.a),e:q.e}}
+const base=()=>location.href.split('#')[0];
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function modal(html){$('#layer').innerHTML=`<div class="modal"><div class="card">${html}</div></div>`}
+function closeModal(){$('#layer').innerHTML=''}
+function goto(p){if(location.hash==='#'+p)render();else location.hash='#'+p}
+function normPhone(s){let d=String(s||'').replace(/\D/g,'');if(d.length===11&&d[0]==='0')d='234'+d.slice(1);return d}
+
+/* ===== STATE ===== */
+let S=null,timer=null,cfg=null,calc={open:false,expr:'',out:''},msg='';
+const br={jamb:{s:'All',t:'All',n:10},waec:{tab:'obj',s:'All',t:'All',n:10},neco:{tab:'obj',s:'All',t:'All',n:10},rev:{},th:{}};
+const su={tab:'mock',picks:new Set(),cs:new Set(),per:10,mins:0,fb:'instant',weak:false};
+let guideOpen=null;
+
+/* ===== EXAM ENGINE ===== */
+function weakTopicSet(){const t={};hist().forEach(h=>Object.entries(h.byTopic||{}).forEach(([k,v])=>{const x=t[k]=t[k]||{c:0,t:0};x.c+=v.c;x.t+=v.t}));return new Set(Object.entries(t).filter(([k,v])=>v.t>=2&&v.c/v.t<0.6).map(([k])=>k))}
+function mkList(c){
+  let pool=bank();
+  if(c.weakOnly){const w=weakTopicSet();const f=pool.filter(q=>w.has(q.s+'|'+(q.t||'General')));if(f.length)pool=f}
+  const out=[];
+  c.subjects.forEach(s=>{let p=shuffle(pool.filter(q=>q.s===s));const cap=c.per[s];if(cap)p=p.slice(0,cap);out.push(...p)});
+  return out;
+}
+function startExam(c){
+  const list=mkList(c);
+  if(!list.length){toast('No questions found for that choice.');return}
+  cfg=c;
+  let secs=null;
+  if(c.time==='real')secs=Math.round(7200*Math.min(list.length,180)/180);
+  else if(c.time>0)secs=c.time*60;
+  S={cfg:c,qs:list.map(prep),ans:list.map(()=>null),flags:{},i:0,start:Date.now(),endAt:secs?Date.now()+secs*1000:null,secs,done:false,pal:window.innerWidth>860};
+  S.cur=S.qs[0].s;
+  saveRun();startTimer();
+  goto('cbt');
+}
+function saveRun(){if(S&&!S.done)store('ns_run',{cfg:S.cfg,qs:S.qs,ans:S.ans,flags:S.flags,i:S.i,start:S.start,endAt:S.endAt,secs:S.secs})}
+function startTimer(){clearInterval(timer);if(S&&S.endAt)timer=setInterval(tick,1000)}
+function tick(){
+  if(!S||S.done){clearInterval(timer);return}
+  const left=Math.max(0,Math.round((S.endAt-Date.now())/1000));
+  const c=$('#clock');if(c){c.textContent=fmt(left);c.classList.toggle('low',left<=600)}
+  if(left<=0)finish();
+}
+function resume(){
+  const r=store('ns_run');if(!r||!r.qs)return;
+  S={...r,done:false,pal:window.innerWidth>860};S.cur=S.qs[S.i].s;cfg=S.cfg;
+  if(S.endAt&&Date.now()>=S.endAt){finish();return}
+  startTimer();goto('cbt');
+}
+function finish(){
+  if(!S||S.done)return;
+  S.done=true;clearInterval(timer);closeModal();
+  const bySub={},byTopic={};
+  S.qs.forEach((q,i)=>{const ok=S.ans[i]===q.a;
+    const b=bySub[q.s]=bySub[q.s]||{c:0,t:0};b.t++;if(ok)b.c++;
+    const k=q.s+'|'+(q.t||'General');const t=byTopic[k]=byTopic[k]||{c:0,t:0};t.t++;if(ok)t.c++});
+  const subs=Object.keys(bySub),scores=subs.map(s=>Math.round(bySub[s].c/bySub[s].t*100));
+  const correct=S.ans.filter((a,i)=>a===S.qs[i].a).length,n=S.qs.length,answered=S.ans.filter(a=>a!==null).length;
+  const used=Math.min((Date.now()-S.start)/1000,S.secs||1e9);
+  const total=scores.reduce((a,b)=>a+b,0),max=100*subs.length,pct=Math.round(correct/n*100);
+  const isMock=S.cfg.kind==='mock';
+  S.res={bySub,byTopic,subs,scores,total,max,correct,n,pct,used,isMock};
+  S.popup=pct<50?'low':pct>=70?'high':'';
+  if(S.cfg.feedback!=='instant')bump(answered);
+  const h=hist();h.unshift({t:Date.now(),kind:S.cfg.kind,title:S.cfg.title,subs,pct,total,max,correct,n,used,bySub,byTopic,label:isMock?`${total}/${max}`:`${correct}/${n} (${pct}%)`});
+  store('ns_hist',h.slice(0,60));store('ns_run',null);
+  goto('cbt');
+}
+function mockCfg(picks){
+  const subjects=['English',...picks],per={};subjects.forEach(s=>per[s]=s==='English'?60:40);
+  return{kind:'mock',title:'JAMB Mock',subjects,per,time:'real',feedback:'end'};
+}
+function quick(s){startExam({kind:'practice',title:s+' practice',subjects:[s],per:{[s]:10},time:0,feedback:'instant'})}
+
+/* ===== CALCULATOR ===== */
+function calcEval(s){
+  const t=s.replace(/×/g,'*').replace(/÷/g,'/').match(/\d+\.?\d*|\.\d+|[()+\-*/]/g)||[];let p=0;
+  const peek=()=>t[p],next=()=>t[p++];
+  function expr(){let v=term();while(peek()==='+'||peek()==='-'){const o=next(),r=term();v=o==='+'?v+r:v-r}return v}
+  function term(){let v=unary();while(peek()==='*'||peek()==='/'){const o=next(),r=unary();v=o==='*'?v*r:v/r}return v}
+  function unary(){if(peek()==='-'){next();return -unary()}if(peek()==='('){next();const v=expr();if(next()!==')')throw 0;return v}const x=next();if(x===undefined||isNaN(+x))throw 0;return +x}
+  try{const v=expr();if(p<t.length)throw 0;return Number.isFinite(v)?String(+v.toFixed(8)):'Error'}catch(e){return 'Error'}
+}
+const calcHtml=()=>!calc.open?'':`<div class="calc"><div class="scr">${esc(calc.out||calc.expr||'0')}</div><div class="keys">${
+ [['7'],['8'],['9'],['÷','op'],['4'],['5'],['6'],['×','op'],['1'],['2'],['3'],['-','op'],['0'],['.'],['(',''],[')',''],['C','op'],['⌫','op'],['=','eq'],['+','op']].map(([k,c])=>`<button class="${c||''}" data-act="ck" data-v="${k}">${k==='-'?'−':k}</button>`).join('')}</div><button class="btn" style="width:100%;margin-top:8px;min-height:42px" data-act="calcToggle">Close</button></div>`;
+
+/* ===== PAGES ===== */
+function home(){
+  const n=bank().length,subs=allSubj();
+  return `
+  <section class="hero"><div class="in">
+    <h1>Pass JAMB &amp; WAEC For FREE.<br>No Payment. No Excuse.</h1>
+    <p>Practise exam-style questions with correct answers, simple explanations and real CBT practice. Made for every Nigerian student, from Lagos to Sokoto, from Borno to Bayelsa.</p>
+    <div class="btns"><a class="btn gold big" href="#cbt">Start Free JAMB Practice</a><a class="btn white big" href="#waec">Start Free WAEC Practice</a></div>
+    <div class="trust">✔ 100% Free &nbsp;·&nbsp; ✔ ${n} practice questions &nbsp;·&nbsp; ✔ No adverts &nbsp;·&nbsp; ✔ No sign-up needed</div>
+  </div></section>
+  <div class="wrap">
+  <div class="sec"><h2>Choose Your Exam</h2><div class="grid">
+    <a class="card xcard" href="#jamb"><div class="ic">🎓</div><h3>JAMB UTME</h3><p class="mute">For university admission. Practise with a timer like the real JAMB.</p><span class="btn green" style="width:100%">Open JAMB</span></a>
+    <a class="card xcard" href="#waec"><div class="ic">📘</div><h3>WAEC</h3><p class="mute">For SSCE. Practice questions with detailed answers and theory samples.</p><span class="btn green" style="width:100%">Open WAEC</span></a>
+    <a class="card xcard" href="#neco"><div class="ic">📗</div><h3>NECO</h3><p class="mute">For SSCE. Practice questions with answers and theory samples.</p><span class="btn green" style="width:100%">Open NECO</span></a>
+  </div></div>
+  <div class="sec"><h2>Choose Your Subject</h2><p class="mute">Tap a subject to start a quick 10-question practice.</p>
+    <div class="chips">${subs.map(s=>`<button class="chip" data-act="quick" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>
+  <div class="sec"><h2>Why Students Love NaijaStudy</h2><div class="grid">
+    <div class="card"><h3>💚 100% Free</h3><p class="mute">No payment. No hidden charges. No adverts to disturb you.</p></div>
+    <div class="card"><h3>📝 Exam-Style Questions</h3><p class="mute">Questions written in the same style as JAMB, WAEC and NECO.</p></div>
+    <div class="card"><h3>💡 Learn From Mistakes</h3><p class="mute">Every answer comes with a simple explanation in easy English.</p></div>
+    <div class="card"><h3>📈 Track Your Progress</h3><p class="mute">See your scores and weak topics, and improve every day.</p></div>
+  </div></div>
+  <div class="sec"><h2>Make The Exam Fit You</h2><div class="card"><p>Want a short quick test? A long timed one? Only your weak topics? Pick your subjects, number of questions, timer and when you see the answers. It is your exam, your way.</p><a class="btn gold" href="#cbt" data-act="customStart">Build My Own Exam</a></div></div>
+  <div class="sec"><h2>How To Pass JAMB In One Sitting</h2><div class="grid">
+    <div class="card"><h3>1. Practise Daily</h3><p class="mute">20 questions a day adds up fast. Small steps, every day.</p></div>
+    <div class="card"><h3>2. Learn Your Weak Topics</h3><p class="mute">Check your result. Fix the topics you keep missing first.</p></div>
+    <div class="card"><h3>3. Time Yourself</h3><p class="mute">JAMB is a race. Practise with the timer so you do not rush on exam day.</p></div>
+  </div><div class="row"><a class="btn" href="#guide">Read The Study Guide</a></div></div>
+  <div class="card c" style="background:var(--gold2);border-color:var(--gold)"><h3>⭐ You can do it.</h3><p style="margin:0">Many students have failed before and passed later. What matters is that you keep practising. Start your first test today.</p></div>
+  </div>`;
+}
+const allSubj=subjectsAll;
+
+function objCard(q,key){
+  const r=br.rev[key];
+  return `<div class="card"><div><span class="tag">${esc(q.s)}</span><span class="tag">${esc(q.t||'General')}</span></div>
+  <div class="qtext">${esc(q.q)}</div>
+  ${q.o.map((o,k)=>{let c='opt';if(r!==undefined){if(k===q.a)c+=' right';else if(k===r)c+=' wrong'}return `<button class="${c}" ${r!==undefined?'disabled':''} data-act="bpick" data-key="${key}" data-k="${k}"><span class="l">${L[k]}</span><span>${esc(o)}</span></button>`}).join('')}
+  ${r!==undefined?`<div class="expl"><b>${r===q.a?'Correct! ':'Correct answer: '+L[q.a]+'. '}</b>${esc(q.e||'')}</div>`:''}</div>`;
+}
+function filters(ex){
+  const b=br[ex],subs=['All',...allSubj()];
+  const tops=b.s==='All'?[]:['All',...topicsOf(b.s)];
+  return `<div class="card"><div class="fl"><div><label>Subject</label><select data-chg="bs" data-ex="${ex}">${subs.map(s=>`<option ${b.s===s?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+  <div><label>Topic</label><select data-chg="bt" data-ex="${ex}" ${b.s==='All'?'disabled':''}>${b.s==='All'?'<option>Choose a subject first</option>':tops.map(s=>`<option ${b.t===s?'selected':''}>${esc(s)}</option>`).join('')}</select></div></div></div>`;
+}
+function objList(ex){
+  const b=br[ex];
+  const all=bank().map((q,i)=>({q,i})).filter(x=>(b.s==='All'||x.q.s===b.s)&&(b.t==='All'||(x.q.t||'General')===b.t));
+  const shown=all.slice(0,b.n);
+  return filters(ex)+`<p class="mute">${all.length} question${all.length===1?'':'s'} found. Tap an answer to see if you are right.</p>`+
+   shown.map(x=>objCard(x.q,x.i)).join('')+(all.length>b.n?`<div class="row"><button class="btn" data-act="more" data-ex="${ex}">Show more questions</button></div>`:'');
+}
+function jamb(){
+  return `<div class="wrap"><h1>JAMB Practice Questions &amp; Answers</h1>
+  <p>Practise JAMB-style questions. Choose a subject, answer, see the correct answer at once, and read why it is correct.</p>
+  <div class="btns" style="margin-bottom:8px"><a class="btn gold big" href="#cbt">Start Full JAMB CBT Mock</a></div>
+  <p class="mute">These are original practice questions written in JAMB style. You can add more in the CBT Practice page.</p>
+  ${objList('jamb')}</div>`;
+}
+function examPage(ex){
+  const b=br[ex],NAME=ex.toUpperCase();
+  const th=THEORY.map((t,i)=>({t,i})).filter(x=>x.t[0]===NAME&&(b.s==='All'||x.t[1]===b.s));
+  const thSubs=['All',...new Set(THEORY.filter(t=>t[0]===NAME).map(t=>t[1]))];
+  return `<div class="wrap"><h1>${NAME} Practice</h1><p>${NAME}-style questions for SSCE. Practise objective questions and learn how to write theory answers.</p>
+  <div class="tabs"><button class="tab ${b.tab==='obj'?'on':''}" data-act="tab" data-ex="${ex}" data-v="obj">${NAME} Objective</button><button class="tab ${b.tab==='th'?'on':''}" data-act="tab" data-ex="${ex}" data-v="th">${NAME} Theory</button></div>
+  ${b.tab==='obj'?`<div class="btns" style="margin-bottom:8px"><button class="btn gold" data-act="customStart">Build A Timed ${NAME} Practice</button></div>${objList(ex)}`:
+  `<div class="card"><label>Subject</label><select data-chg="bs" data-ex="${ex}">${thSubs.map(s=>`<option ${b.s===s||(!thSubs.includes(b.s)&&s==='All')?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+   <p class="mute">Try to write your own answer first. Then tap "Show Sample Answer" and compare.</p>
+   ${th.length?th.map(({t,i})=>`<div class="card"><div><span class="tag">${NAME}</span><span class="tag">${esc(t[1])}</span></div><div class="qtext" style="white-space:pre-wrap">${esc(t[2])}</div>
+     <div class="row"><button class="btn green" data-act="th" data-i="${i}">${br.th[i]?'Hide Sample Answer':'Show Sample Answer'}</button></div>
+     ${br.th[i]?`<div class="ans">${esc(t[3])}</div><div class="row"><button class="btn" data-act="copy" data-i="${i}">Copy Answer</button></div>`:''}</div>`).join(''):'<div class="card"><p>No theory questions for this subject yet.</p></div>'}`}
+  </div>`;
+}
+
+/* --- CBT setup / exam / result --- */
+function cbt(){
+  if(S&&S.done&&S.res)return result();
+  if(S&&!S.done)return exam();
+  return setup();
+}
+function setup(){
+  const run=store('ns_run'),others=allSubj().filter(s=>s!=='English'&&countOf(s)>0),hasEng=countOf('English')>0;
+  const mock=su.tab==='mock';
+  let info='';
+  if(mock){
+    const per=mockCfg([...su.picks]);const l=per.subjects.map(s=>Math.min(per.per[s],countOf(s)));const tot=l.reduce((a,b)=>a+b,0);
+    const secs=Math.round(7200*Math.min(tot,180)/180);
+    info=`<p class="mute">Real JAMB rules: English 60 questions, other subjects 40 each, 2 hours. ${tot<180?`Right now NaijaStudy has <b>${tot}</b> questions for your choice, so the time is scaled to <b>${fmt(secs)}</b> (the real exam is 180 questions in 2:00:00). Add more questions below to reach the full 180.`:'Your mock has the full 180 questions and 2 hours.'}</p>`;
+  }
+  return `<div class="wrap"><h1>CBT Practice</h1><p>Practise exactly like the real exam, or change the exam to fit you.</p>
+  ${run&&run.qs?`<div class="card" style="border-color:var(--gold);background:var(--gold2)"><h3>Continue where you stopped</h3><p class="mute">${esc(run.cfg.title)} · ${run.ans.filter(a=>a!==null).length}/${run.qs.length} answered</p><button class="btn gold" data-act="resume">Continue My Exam</button></div>`:''}
+  <div class="tabs"><button class="tab ${mock?'on':''}" data-act="suTab" data-v="mock">JAMB Mock (real rules)</button><button class="tab ${!mock?'on':''}" data-act="suTab" data-v="custom">Make My Own Exam</button></div>
+  ${mock?`<div class="card"><h2>JAMB Combination</h2><p class="mute">English is compulsory. Choose 3 other subjects.</p>
+    <div class="chips"><span class="chip lock">English ✓</span>${others.map(s=>`<button class="chip ${su.picks.has(s)?'on':''}" data-act="pick3" data-s="${esc(s)}">${esc(s)} <span class="mute">(${countOf(s)})</span></button>`).join('')}</div>
+    <p><b>${su.picks.size}/3</b> chosen</p>${info}
+    <div class="row"><button class="btn gold big" data-act="startMock" ${su.picks.size===3&&hasEng?'':'disabled'}>Start JAMB Mock</button></div></div>`:
+  `<div class="card"><h2>Build Your Exam</h2>
+    <label>Subjects (choose one or more)</label><div class="chips">${allSubj().map(s=>`<button class="chip ${su.cs.has(s)?'on':''}" data-act="pickC" data-s="${esc(s)}">${esc(s)} <span class="mute">(${countOf(s)})</span></button>`).join('')}</div>
+    <div class="fl" style="margin-top:8px">
+     <div><label>Questions per subject</label><select data-chg="super">${[5,10,20,40,0].map(n=>`<option value="${n}" ${su.per===n?'selected':''}>${n?n:'All available'}</option>`).join('')}</select></div>
+     <div><label>Timer</label><select data-chg="sumins">${[0,10,15,20,30,45,60,90,120].map(n=>`<option value="${n}" ${su.mins===n?'selected':''}>${n?n+' minutes':'No timer'}</option>`).join('')}</select></div>
+     <div><label>Show answers</label><select data-chg="sufb"><option value="instant" ${su.fb==='instant'?'selected':''}>After each question</option><option value="end" ${su.fb==='end'?'selected':''}>Only at the end</option></select></div></div>
+    <label class="chk" style="margin-top:12px"><input type="checkbox" data-chg="suweak" ${su.weak?'checked':''}> Focus on my weak topics (uses your past results)</label>
+    <div class="row"><button class="btn gold big" data-act="startCustom" ${su.cs.size?'':'disabled'}>Start My Exam</button></div></div>`}
+  <div class="card"><details ${msg?'open':''}><summary>Teachers and students: add more questions</summary>
+    <p class="mute">Paste questions as a JSON list. Each needs <b>subject, question, options</b> (4) and <b>answer</b> (A–D). <b>topic</b> and <b>explanation</b> are optional. Only add questions you have the right to use. They are saved on this phone only.</p>
+    <textarea id="addBox" placeholder='[{"subject":"Mathematics","topic":"Algebra","question":"If 3x = 12, x = ?","options":["2","3","4","6"],"answer":"C","explanation":"x = 12 ÷ 3 = 4"}]'></textarea>
+    <div class="row"><button class="btn green" data-act="addq">Add To Bank</button><button class="btn red" data-act="clearq" ${custom.length?'':'disabled'}>Remove my ${custom.length} added</button></div>
+    ${msg?`<p class="${msg.startsWith('Added')?'ok':'no'}" style="margin-top:8px">${esc(msg)}</p>`:''}</details></div>
+  <p class="mute">Your score is an estimate: correct answers ÷ questions per subject × 100. The real exam may be marked differently. After this page opens, practising uses no data.</p></div>`;
+}
+function exam(){
+  const q=S.qs[S.i],inst=S.cfg.feedback==='instant',a=S.ans[S.i],locked=inst&&a!==null;
+  const multi=S.cfg.subjects.length>1,answered=S.ans.filter(x=>x!==null).length,left=S.endAt?Math.max(0,Math.round((S.endAt-Date.now())/1000)):0;
+  return `<div class="wrap">
+  <div class="top"><div><b>${esc(S.cfg.title)}</b><br><span class="mute">${answered} of ${S.qs.length} answered</span></div>
+   <div class="row" style="margin:0"><button class="btn" style="min-height:48px" data-act="calcToggle">🧮 Calculator</button>${S.endAt?`<div class="clock ${left<=600?'low':''}" id="clock">${fmt(left)}</div>`:'<span class="mute">No timer</span>'}</div></div>
+  ${multi?`<div class="tabs">${S.cfg.subjects.map(s=>`<button class="tab ${s===S.cur?'on':''}" data-act="stab" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:''}
+  <div class="xgrid" style="margin-top:12px">
+   <div class="card" style="margin:0">
+     <div><span class="tag">${esc(q.s)}</span><span class="tag">${esc(q.t||'General')}</span><span class="mute">Question ${S.i+1} of ${S.qs.length}</span></div>
+     <div class="qtext">${esc(q.q)}</div>
+     ${q.o.map((o,k)=>{let c='opt';if(!inst&&a===k)c+=' sel';if(locked){if(k===q.a)c+=' right';else if(k===a)c+=' wrong'}return `<button class="${c}" data-act="xpick" data-k="${k}" ${locked?'disabled':''}><span class="l">${L[k]}</span><span>${esc(o)}</span></button>`}).join('')}
+     ${locked?`<div class="expl"><b>${a===q.a?'Correct! Well done. ':'Not correct. The answer is '+L[q.a]+'. '}</b>${esc(q.e||'')}</div>`:''}
+     <div class="row"><button class="btn" data-act="prev" ${S.i===0?'disabled':''}>← Previous</button><button class="btn green" data-act="next" ${S.i===S.qs.length-1?'disabled':''}>Next →</button>
+       <button class="btn" data-act="flag">${S.flags[S.i]?'⚑ Unflag':'⚐ Flag'}</button><span class="sp"></span><button class="btn gold" data-act="submit">${inst?'Finish':'Submit Exam'}</button></div>
+     <div class="row"><a class="btn" style="min-height:44px;font-size:15px" target="_blank" rel="noopener" href="${esc(wa())}">💬 Need help? Ask on WhatsApp</a></div>
+   </div>
+   <div class="card" style="margin:0"><div class="top"><h3 style="margin:0">Question Palette</h3><button class="btn" style="min-height:40px;padding:4px 12px;font-size:14px" data-act="pal">${S.pal?'Hide':'Show'}</button></div>
+     ${S.pal?`<p class="mute" style="margin:8px 0">Green = answered. Red = not answered.</p><div class="pal">${S.qs.map((x,i)=>`<button class="${S.ans[i]!==null?'done':''} ${i===S.i?'cur':''} ${S.flags[i]?'fg':''}" data-act="go" data-i="${i}">${i+1}</button>`).join('')}</div>`:''}</div>
+  </div>${calcHtml()}</div>`;
+}
+function confirmSubmit(){
+  const un=S.ans.filter(x=>x===null).length;
+  modal(`<h2>Finish now?</h2><p>${un?`You have <b>${un}</b> question${un>1?'s':''} not answered. They will be marked wrong.`:'You have answered every question. 👏'}</p><div class="row"><button class="btn" data-act="cancel">Keep going</button><span class="sp"></span><button class="btn green" data-act="finish">Yes, finish</button></div>`);
+}
+function result(){
+  const r=S.res,subs=r.subs,wrong=S.qs.map((q,i)=>({q,i,a:S.ans[i]})).filter(x=>x.a!==x.q.a);
+  const weak=Object.entries(r.byTopic).filter(([k,v])=>v.c/v.t<0.6).map(([k,v])=>[k.replace('|',' — '),v]);
+  const shareTxt=`I scored ${r.isMock?r.total+'/'+r.max:r.correct+'/'+r.n+' ('+r.pct+'%)'} in ${subs.join(', ')} on NaijaStudy. Free JAMB, WAEC and NECO practice: ${base()}`;
+  setTimeout(()=>{if(S&&S.popup){const p=S.popup;S.popup='';modal(p==='low'?`<h2>💚 Don't give up.</h2><p>Even the best students failed before. Try again. You are getting better.</p><div class="row"><button class="btn green" data-act="cancel">Okay, I will try again</button></div>`:`<h2>⭐ Well done!</h2><p>That is a strong result. Keep practising to stay sharp.</p><div class="row"><button class="btn gold" data-act="cancel">Thank you</button></div>`)}},50);
+  return `<div class="wrap"><h1>Your Result</h1>
+  <div class="card c">${r.isMock?`<div class="big">${r.total}<span class="mute" style="font-size:26px"> / ${r.max}</span></div><p class="mute">Estimated JAMB score</p>`:`<div class="big">${r.correct}<span class="mute" style="font-size:26px"> / ${r.n}</span></div><p class="mute">${r.pct}% correct</p>`}
+   <p><b>Time used:</b> ${fmt(r.used)}${S.secs?' of '+fmt(S.secs):''}</p></div>
+  <div class="card"><h3>Score per subject</h3>${subs.map((s,i)=>`<div class="top"><b>${esc(s)}</b><span>${r.isMock?r.scores[i]+'/100 · ':''}${r.bySub[s].c}/${r.bySub[s].t} correct</span></div><div class="bar2 ${r.scores[i]<50?'low':''}"><i style="width:${r.scores[i]}%"></i></div>`).join('')}</div>
+  <div class="card"><h3>Topics to revise</h3>${weak.length?weak.map(([k,v])=>`<p style="margin:0 0 6px"><b>${esc(k)}</b> <span class="mute">— ${v.c}/${v.t} correct</span></p>`).join(''):'<p class="ok" style="margin:0">No weak topics this time. Great job!</p>'}</div>
+  <div class="btns"><button class="btn green big" data-act="again">Practice Again</button><a class="btn gold big" target="_blank" rel="noopener" href="${esc(wa())}">Share My Score on WhatsApp</a><a class="btn big" target="_blank" rel="noopener" href="${esc(wa())}" data-act="copyText" data-t="${esc(shareTxt)}">Copy My Score &amp; Open WhatsApp</a></div>
+  <div class="card" style="margin-top:14px"><div class="top"><h3 style="margin:0">Wrong or unanswered (${wrong.length})</h3>${wrong.length?`<button class="btn" data-act="toggleWrong">${S.showWrong?'Hide':'Show corrections'}</button>`:''}</div>
+   ${wrong.length&&S.showWrong?wrong.map(({q,i,a})=>`<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px"><span class="tag">${esc(q.s)}</span><span class="no">${a===null?'Not answered':'Wrong'}</span>
+     <div class="qtext" style="font-size:17px">${i+1}. ${esc(q.q)}</div>
+     ${a!==null?`<p style="margin:0 0 4px"><span class="no">Your answer:</span> ${L[a]}. ${esc(q.o[a])}</p>`:''}<p style="margin:0 0 4px"><span class="ok">Correct answer:</span> ${L[q.a]}. ${esc(q.o[q.a])}</p>${q.e?`<div class="expl">${esc(q.e)}</div>`:''}</div>`).join(''):''}
+   ${!wrong.length?'<p class="ok" style="margin:8px 0 0">Everything correct. Perfect!</p>':''}</div>
+  <div class="row"><a class="btn" href="#dashboard" data-act="leave">See My Dashboard</a><a class="btn" href="#home" data-act="leave">Home</a></div></div>`;
+}
+
+/* --- Guide --- */
+function guide(arg){
+  if(arg&&GUIDE[+arg-1]){const g=GUIDE[+arg-1];return `<div class="wrap art"><a class="btn" href="#guide">← All articles</a><div class="card" style="margin-top:14px"><div style="font-size:40px">${g.e}</div><h1>${esc(g.t)}</h1>${g.p.map(x=>`<p>${esc(x)}</p>`).join('')}</div><div class="btns"><a class="btn gold big" href="#cbt">Practise Now</a></div></div>`}
+  return `<div class="wrap"><h1>Study Guide</h1><p>Simple tips that help you read better, remember more and pass your exams.</p><div class="grid">${GUIDE.map((g,i)=>`<a class="card xcard" href="#guide-${i+1}"><div class="ic">${g.e}</div><h3>${esc(g.t)}</h3><span class="btn green" style="width:100%">Read Article</span></a>`).join('')}</div></div>`;
+}
+
+/* --- Profile / dashboard --- */
+function signup(){
+  const p=profile()||{};
+  return `<div class="wrap"><h1>${p.name?'My Profile':'Sign Up Free'}</h1><p>Create your free profile. No password and no payment. Your details stay on this phone and are not sent anywhere.</p>
+  <div class="card"><div class="fl">
+   <div><label for="pn">Full Name</label><input type="text" id="pn" value="${esc(p.name||'')}" autocomplete="name"></div>
+   <div><label for="ps">State</label><select id="ps"><option value="">Choose your state</option>${STATES.map(s=>`<option ${p.state===s?'selected':''}>${s}</option>`).join('')}</select></div>
+   <div><label for="pc">Class</label><select id="pc">${['SS1','SS2','SS3','JAMB Candidate','Graduate'].map(s=>`<option ${p.cls===s?'selected':''}>${s}</option>`).join('')}</select></div>
+   <div><label for="pd">Dream Course</label><input type="text" id="pd" list="courses" placeholder="e.g. Medicine" value="${esc(p.course||'')}"><datalist id="courses">${COURSES.map(c=>`<option>${c}</option>`).join('')}</datalist></div>
+   </div>
+   <div class="row"><button class="btn gold big" data-act="saveProfile">Save My Profile</button>${p.name?'<button class="btn red" data-act="resetAll">Delete My Data</button>':''}</div></div></div>`;
+}
+function agg(){
+  const s={};hist().forEach(h=>Object.entries(h.bySub||{}).forEach(([k,v])=>{const x=s[k]=s[k]||{c:0,t:0};x.c+=v.c;x.t+=v.t}));
+  return Object.entries(s).map(([k,v])=>({s:k,p:v.c/v.t,c:v.c,t:v.t}));
+}
+const lbl=h=>h.label||'';
+function chart(h){
+  const d=h.slice(0,10).reverse();if(!d.length)return '<p class="mute">Take a test to see your progress chart.</p>';
+  const W=300,H=120,bw=Math.min(24,W/d.length-6);
+  const bars=d.map((x,i)=>{const bh=Math.max(2,x.pct*0.9),cx=(i+0.5)*W/d.length;return `<rect x="${cx-bw/2}" y="${H-18-bh}" width="${bw}" height="${bh}" rx="4" fill="${x.pct>=50?'#008751':'#FFC107'}"/><text x="${cx}" y="${H-5}" font-size="9" text-anchor="middle" fill="#566860">${x.pct}</text>`}).join('');
+  const better=d.length>1&&d[d.length-1].pct>d[0].pct;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Your recent scores in percent">${bars}</svg><p class="mute" style="margin:6px 0 0">${better?'📈 Your latest score is higher than your first. You are improving!':'Keep practising. Scores shown in percent, oldest to newest.'}</p>`;
+}
+function dashboard(){
+  const p=profile(),h=hist(),last=h[0],best=h.slice().sort((a,b)=>b.pct-a.pct)[0],run=store('ns_run'),dn=dailyN(),goal=20;
+  const weak=agg().filter(x=>x.p<0.6).sort((a,b)=>a.p-b.p);
+  return `<div class="wrap"><h1>Welcome Back, ${esc(p?p.name.split(' ')[0]:'Student')} 👋</h1>
+  ${p?`<p class="mute">${esc(p.cls)}${p.state?' · '+esc(p.state):''}${p.course?' · Dream: '+esc(p.course):''}. Every question you answer takes you closer.</p>`:`<div class="card" style="background:var(--gold2);border-color:var(--gold)"><p style="margin:0 0 10px">Create a free profile so your dashboard knows your name and dream course.</p><a class="btn gold" href="#signup">Sign Up Free</a></div>`}
+  <div class="grid"><div class="card stat"><b>${last?esc(lbl(last)):'—'}</b><span class="mute">Your Last Score</span></div><div class="card stat"><b>${best?esc(lbl(best)):'—'}</b><span class="mute">Your Best Score</span></div></div>
+  ${run&&run.qs?`<div class="card" style="border-color:var(--gold);background:var(--gold2)"><h3>Continue Where You Stopped</h3><p class="mute">${esc(run.cfg.title)} · ${run.ans.filter(a=>a!==null).length}/${run.qs.length} answered</p><button class="btn gold" data-act="resume">Continue</button></div>`:''}
+  <div class="card"><h3>🎯 Daily Goal: Answer ${goal} questions today</h3><div class="bar2"><i style="width:${Math.min(100,dn/goal*100)}%"></i></div><p class="mute" style="margin:0">${dn>=goal?'Goal reached! Well done! ⭐':`${dn} of ${goal} answered today.`}</p>${dn<goal?'<div class="row"><a class="btn green" href="#cbt">Practise Now</a></div>':''}</div>
+  <div class="card"><h3>My Scores Are Improving</h3>${chart(h)}</div>
+  <div class="card"><h3>Your Weak Subjects</h3>${!h.length?'<p class="mute" style="margin:0">Take a test and we will show the subjects to work on.</p>':weak.length?weak.map(w=>`<div class="top" style="margin-bottom:8px"><span><b>${esc(w.s)}</b> <span class="mute">${Math.round(w.p*100)}% correct</span></span><button class="btn" style="min-height:42px" data-act="quick" data-s="${esc(w.s)}">Practise</button></div>`).join(''):'<p class="ok" style="margin:0">No weak subjects right now. 🎉</p>'}</div>
+  <div class="card"><h3>🏆 My Top Scores</h3>${h.length?`<table>${h.slice().sort((a,b)=>b.pct-a.pct).slice(0,5).map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(lbl(x))}</b></td><td class="mute">${esc(x.subs.slice(0,3).join(', '))}${x.subs.length>3?'…':''}</td><td class="mute">${new Date(x.t).toLocaleDateString()}</td></tr>`).join('')}</table>`:'<p class="mute" style="margin:0">Your best results will show here.</p>'}</div>
+  <div class="row"><a class="btn" href="#parent">👨‍👩‍👧 Parent Mode</a><a class="btn" href="#signup">Edit Profile</a></div></div>`;
+}
+function parent(){
+  const p=profile()||{},h=hist(),weak=agg().filter(x=>x.p<0.6).sort((a,b)=>a.p-b.p);
+  const summary=`${p.name||'My child'} on NaijaStudy: ${h.length} practice session${h.length===1?'':'s'}.${h[0]?` Last score ${lbl(h[0])}.`:''}${weak.length?` Needs work in: ${weak.slice(0,3).map(w=>w.s).join(', ')}.`:''}`;
+  return `<div class="wrap"><h1>Parent Mode</h1><p class="mute">See how ${esc(p.name||'your child')} is doing. This view is read-only.</p>
+  <div class="card"><h3>Recent results</h3>${h.length?`<table><tr><th>Date</th><th>Test</th><th>Score</th></tr>${h.slice(0,10).map(x=>`<tr><td>${new Date(x.t).toLocaleDateString()}</td><td>${esc(x.title)}</td><td><b>${esc(lbl(x))}</b></td></tr>`).join('')}</table>`:'<p class="mute" style="margin:0">No tests yet.</p>'}</div>
+  <div class="card"><h3>Needs more practice</h3>${weak.length?weak.map(w=>`<p style="margin:0 0 6px">${esc(w.s)} <span class="mute">— ${Math.round(w.p*100)}% correct</span></p>`).join(''):'<p class="mute" style="margin:0">Nothing flagged yet.</p>'}</div>
+  <div class="card"><h3>Encourage your child</h3><p class="mute">A kind word helps more than pressure. Ask what they learned today.</p><div class="row" style="margin-top:0"><a class="btn gold" target="_blank" rel="noopener" href="${esc(wa())}" data-act="copyText" data-t="${esc(summary)}">Copy Progress &amp; Open WhatsApp</a></div></div>
+  <a class="btn" href="#dashboard">← Back to dashboard</a></div>`;
+}
+function about(){return `<div class="wrap art"><h1>About Us</h1><div class="card"><p>NaijaStudy is a free practice centre for Nigerian students preparing for JAMB, WAEC and NECO. Many students fail not because they are dull, but because they cannot afford past questions, lessons or a guide. NaijaStudy is here to help.</p><p>Choose your exam, choose your subject and start practising. You get instant marking, simple explanations and a clear view of your weak topics.</p><p>The questions here are original, written in the style of the real exams. They are for practice and are not official JAMB, WAEC or NECO papers. No payment. No adverts. Ever.</p><div class="btns"><a class="btn gold" href="#cbt">Start Practising</a><a class="btn green" href="#ceo">👤 Meet CEO</a></div></div></div>`}
+
+const CEO_IMG="data:image/jpeg;base64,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";
+function ceo(){return `<div style="background:var(--gold)"><div class="wrap c" style="padding-top:28px;padding-bottom:28px">
+  <img src="${CEO_IMG}" alt="Photo of Alake Praise Samuel, CEO" width="190" height="190" style="width:190px;height:190px;border-radius:50%;border:6px solid #fff;box-shadow:0 6px 20px rgba(0,0,0,.2);background:#fff;object-fit:cover">
+  <p style="margin:14px 0 4px"><span class="tag" style="background:var(--g);color:#fff;font-size:14px;padding:3px 12px">CEO</span></p>
+  <h1 style="margin:6px 0 4px">Alake Praise Samuel</h1>
+  <p style="font-size:19px;margin:0"><b>Aka: Apso Mart</b></p></div></div>
+  <div class="wrap art"><h2>Meet The CEO</h2>
+  <div class="card"><h3>About the CEO</h3>
+   <p>Alake Praise Samuel is a member of the Yewa (Egbado) College ByteBuster Coding Club.</p>
+   <p>He loves coding and computing. He enjoys quiet time alone, and he also loves creating ideas together with other people.</p></div>
+  <div class="grid">
+   <div class="card"><h3>💻 Coding</h3><p class="mute" style="margin:0">Member of the ByteBuster Coding Club at Yewa (Egbado) College.</p></div>
+   <div class="card"><h3>🧠 Ideas</h3><p class="mute" style="margin:0">Loves creating ideas with others.</p></div></div>
+  <div class="btns" style="margin-top:14px"><a class="btn gold big" href="#cbt">Start Practising</a><a class="btn big" href="#about">← Back to About Us</a><a class="btn green big" target="_blank" rel="noopener" href="${esc(wa())}">Join Our WhatsApp Channel</a></div></div>`}
+function privacy(){return `<div class="wrap art"><h1>Privacy Policy</h1><div class="card"><p>We respect you. Here is how it works:</p><p>• Your name, state, class, scores and answers are saved only on your own phone or browser.</p><p>• This page does not send your answers or personal details to any server.</p><p>• There are no adverts and no trackers inside NaijaStudy.</p><p>• When you tap a WhatsApp button, WhatsApp opens the NaijaStudy channel. Nothing from this page is sent to it.</p><p>• You can delete everything any time: open My Profile and tap "Delete My Data".</p></div></div>`}
+function contact(){return `<div class="wrap art"><h1>Contact Us</h1><div class="card"><p>Found a wrong answer? Have an idea to make NaijaStudy better? Need help with a question? Join our WhatsApp channel for updates, tips and help.</p><a class="btn gold big" target="_blank" rel="noopener" href="${esc(wa())}">Join Our WhatsApp Channel</a></div></div>`}
+
+/* ===== ROUTER ===== */
+const PAGES={home,jamb,waec:()=>examPage('waec'),neco:()=>examPage('neco'),cbt,guide:null,dashboard,parent,signup,about,ceo,privacy,contact};
+function render(keep){
+  const h=(location.hash||'#home').slice(1).split('-'),p=h[0],arg=h[1];
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
+  const pr=profile();
+  $('#navLogin').textContent=pr?'My Dashboard':'Login';$('#navSign').style.display=pr?'none':'';
+  $('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
+  const f=p==='guide'?()=>guide(arg):(PAGES[p]||home);
+  $('#main').innerHTML=f();
+  document.title=p==='home'?'NaijaStudy – Free JAMB, WAEC & NECO Practice':'NaijaStudy – '+(p==='cbt'?'CBT Practice':p.charAt(0).toUpperCase()+p.slice(1));
+  if(!keep)window.scrollTo(0,0);
+  const w=wa("Hello, I need help with my studies on NaijaStudy.");$('#fwa').href=w;$('#wafab').href=w;
+  $('#wafab').style.display=(p==='cbt'&&S&&!S.done)?'none':'';
+}
+
+/* ===== ACTIONS ===== */
+function addQuestions(){
+  const raw=$('#addBox').value.trim();
+  if(!raw){msg='Paste a JSON list first.';return render(true)}
+  let arr;try{arr=JSON.parse(raw)}catch(e){msg='That is not valid JSON. Check the commas and quotes.';return render(true)}
+  if(!Array.isArray(arr))arr=[arr];
+  const good=[];
+  for(const x of arr){let a=x&&x.answer;if(typeof a==='string')a='ABCD'.indexOf(a.trim().toUpperCase()[0]);
+    if(x&&x.subject&&x.question&&Array.isArray(x.options)&&x.options.length===4&&Number.isInteger(a)&&a>=0&&a<4)good.push({s:String(x.subject).trim(),t:x.topic?String(x.topic):'General',q:String(x.question),o:x.options.map(String),a,e:x.explanation?String(x.explanation):''})}
+  if(!good.length){msg='No valid questions found. Each needs subject, question, 4 options and an answer (A–D).';return render(true)}
+  custom=custom.concat(good);store('ns_custom',custom);
+  msg=`Added ${good.length} question${good.length>1?'s':''}`+(good.length<arr.length?` (${arr.length-good.length} skipped as invalid)`:'')+'.';
+  render(true);
+}
+const ACT={
+  quick:d=>quick(d.s),
+  customStart:()=>{su.tab='custom';goto('cbt')},
+  more:d=>{br[d.ex].n+=10;render(true)},
+  bpick:d=>{br.rev[d.key]=+d.k;bump(1);render(true)},
+  tab:d=>{br[d.ex].tab=d.v;br[d.ex].s='All';br[d.ex].t='All';br[d.ex].n=10;render(true)},
+  th:d=>{br.th[d.i]=!br.th[d.i];render(true)},
+  copyText:d=>{const t=d.t;try{navigator.clipboard.writeText(t).then(()=>toast('Copied ✓'),()=>toast('Could not copy. Press and hold the text instead.'))}catch(e){toast('Could not copy.')}},
+  copy:d=>{const t=THEORY[+d.i][3];try{navigator.clipboard.writeText(t).then(()=>toast('Answer copied ✓'),()=>toast('Press and hold the answer to copy it.'))}catch(e){toast('Press and hold the answer to copy it.')}},
+  suTab:d=>{su.tab=d.v;render(true)},
+  pick3:d=>{if(su.picks.has(d.s))su.picks.delete(d.s);else if(su.picks.size<3)su.picks.add(d.s);render(true)},
+  pickC:d=>{if(su.cs.has(d.s))su.cs.delete(d.s);else su.cs.add(d.s);render(true)},
+  startMock:()=>startExam(mockCfg([...su.picks])),
+  startCustom:()=>{const subjects=[...su.cs],per={};subjects.forEach(s=>per[s]=su.per||0);startExam({kind:'custom',title:'My Exam',subjects,per,time:su.mins,feedback:su.fb,weakOnly:su.weak})},
+  resume,
+  xpick:d=>{const k=+d.k,inst=S.cfg.feedback==='instant';if(inst&&S.ans[S.i]!==null)return;const was=S.ans[S.i];S.ans[S.i]=(!inst&&was===k)?null:k;if(inst)bump(1);saveRun();render(true)},
+  next:()=>{if(S.i<S.qs.length-1){S.i++;S.cur=S.qs[S.i].s;saveRun();render(true)}},
+  prev:()=>{if(S.i>0){S.i--;S.cur=S.qs[S.i].s;saveRun();render(true)}},
+  go:d=>{S.i=+d.i;S.cur=S.qs[S.i].s;saveRun();render(true);window.scrollTo(0,0)},
+  stab:d=>{S.cur=d.s;S.i=S.qs.findIndex(q=>q.s===d.s);saveRun();render(true)},
+  flag:()=>{S.flags[S.i]=!S.flags[S.i];saveRun();render(true)},
+  pal:()=>{S.pal=!S.pal;render(true)},
+  submit:confirmSubmit,cancel:closeModal,finish,
+  again:()=>startExam(S.cfg),
+  toggleWrong:()=>{S.showWrong=!S.showWrong;render(true)},
+  leave:()=>{if(S&&S.done){S=null}},
+  calcToggle:()=>{calc.open=!calc.open;render(true)},
+  ck:d=>{const v=d.v;if(v==='C'){calc.expr='';calc.out=''}else if(v==='⌫'){calc.expr=calc.expr.slice(0,-1);calc.out=''}else if(v==='='){calc.out=calcEval(calc.expr);if(calc.out!=='Error')calc.expr=calc.out}else{if(calc.out==='Error'){calc.expr='';}calc.out='';calc.expr+=v}render(true)},
+  addq:addQuestions,
+  clearq:()=>{custom=[];store('ns_custom',custom);msg='';render(true)},
+  saveProfile:()=>{
+    const name=$('#pn').value.trim();if(!name){toast('Please type your name.');return}
+    store('ns_profile',{name,state:$('#ps').value,cls:$('#pc').value,course:$('#pd').value.trim()});
+    toast('Profile saved ✓');goto('dashboard');
+  },
+  resetAll:()=>modal(`<h2>Delete all my data?</h2><p>This removes your profile, scores and added questions from this phone. It cannot be undone.</p><div class="row"><button class="btn" data-act="cancel">No, keep it</button><span class="sp"></span><button class="btn red" data-act="doReset">Yes, delete</button></div>`),
+  doReset:()=>{['ns_profile','ns_hist','ns_daily','ns_custom','ns_run'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});custom=[];S=null;clearInterval(timer);closeModal();toast('All data deleted.');goto('home')}
+};
+const CHG={
+  bs:el=>{const b=br[el.dataset.ex];b.s=el.value;b.t='All';b.n=10;render(true)},
+  bt:el=>{const b=br[el.dataset.ex];b.t=el.value;b.n=10;render(true)},
+  super:el=>{su.per=+el.value},sumins:el=>{su.mins=+el.value},sufb:el=>{su.fb=el.value},suweak:el=>{su.weak=el.checked}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(f)f(b.dataset)});
+document.addEventListener('change',e=>{const el=e.target.closest('[data-chg]');if(el&&CHG[el.dataset.chg])CHG[el.dataset.chg](el)});
+$('#burger').addEventListener('click',()=>{const n=$('#nav');n.classList.toggle('open');$('#burger').setAttribute('aria-expanded',n.classList.contains('open'))});
+window.addEventListener('hashchange',()=>render());
+$('#yr').textContent=new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
